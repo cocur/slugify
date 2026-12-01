@@ -33,4 +33,11 @@ class SlugifyHelperTest extends MockeryTestCase
 
         $this->assertSame('haello_woerld', $this->helper->slugify('hällo wörld', '_'));
     }
+
+    public function testSlugifyWithNull()
+    {
+        $helper = new SlugifyHelper(new \Cocur\Slugify\Slugify());
+
+        $this->assertSame('', $helper->slugify(null));
+    }
 }

@@ -26,13 +26,13 @@ class SlugifyHelper
     }
 
     /**
-     * @param string      $string
+     * @param string|null $string
      * @param string|null $separator
      *
      * @return string
      */
     public function slugify($string, $separator = null): string
     {
-        return $this->slugify->slugify($string, $separator);
+        return $this->slugify->slugify((string) $string, $separator);
     }
 }
