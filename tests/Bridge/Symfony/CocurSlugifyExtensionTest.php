@@ -73,4 +73,18 @@ class CocurSlugifyExtensionTest extends TestCase
             );
         $this->extension->load([], $container);
     }
+
+    /**
+     * @covers \Cocur\Slugify\Bridge\Symfony\CocurSlugifyExtension::load()
+     */
+    public function testLoadPassesLowercaseAfterRegexp()
+    {
+        $container = new ContainerBuilder();
+        $this->extension->load([['lowercase_after_regexp' => true]], $container);
+
+        $this->assertSame(
+            ['lowercase_after_regexp' => true],
+            $container->getDefinition('cocur_slugify')->getArgument(0)
+        );
+    }
 }
