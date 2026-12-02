@@ -58,14 +58,14 @@ class SlugifyExtension extends AbstractExtension
     /**
      * Slugify filter.
      *
-     * @param string      $string
+     * @param string|null $string
      * @param string|null $separator
      *
      * @return string
      */
     public function slugifyFilter($string, $separator = null): string
     {
-        return $this->slugify->slugify($string, $separator);
+        return $this->slugify->slugify((string) $string, $separator);
     }
 
     /**

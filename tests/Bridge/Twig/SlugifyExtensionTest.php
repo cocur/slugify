@@ -64,4 +64,14 @@ class SlugifyExtensionTest extends MockeryTestCase
 
         $this->assertSame('haello_woerld', $this->extension->slugifyFilter('hällo wörld', '_'));
     }
+
+    /**
+     * @covers \Cocur\Slugify\Bridge\Twig\SlugifyExtension::slugifyFilter()
+     */
+    public function testSlugifyFilterWithNull()
+    {
+        $extension = new SlugifyExtension(new \Cocur\Slugify\Slugify());
+
+        $this->assertSame('', $extension->slugifyFilter(null));
+    }
 }
