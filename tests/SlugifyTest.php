@@ -271,6 +271,7 @@ class SlugifyTest extends MockeryTestCase
             ['фильм', 'film'],
             ['драма', 'drama'],
             ['Ύπαρξη Αυτής η Σκουληκομυρμηγκότρυπα', 'iparxi-autis-i-skoulikomirmigkotripa'],
+            ['Ώρα 12:00, 15 Μαΐου', 'ora-12-00-15-maiou'],
             ['Français Œuf où à', 'francais-oeuf-ou-a'],
             ['هذه هي اللغة العربية', 'hthh-hy-llgh-laarby'],
             ['مرحبا العالم', 'mrhb-laa-lm'],
