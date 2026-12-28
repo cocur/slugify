@@ -127,7 +127,8 @@ class Slugify implements SlugifyInterface
             $string = mb_strtolower($string);
         }
 
-        $string = preg_replace($options['regexp'], $options['separator'], $string);
+        $replacement = str_replace(['\\', '$'], ['\\\\', '\\$'], $options['separator']);
+        $string = preg_replace($options['regexp'], $replacement, $string);
 
         if ($options['lowercase'] && $options['lowercase_after_regexp']) {
             $string = mb_strtolower($string);

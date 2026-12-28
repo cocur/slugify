@@ -216,6 +216,18 @@ class SlugifyTest extends MockeryTestCase
         $this->assertSame('alphabeta', $this->slugify->slugify('!alpha beta!', ['separator' => '']));
     }
 
+    public function testSlugifyEscapesBackreferenceCharactersInSeparator()
+    {
+        $separators = ['$0', '$1', '${1}', '\\0', '\\1', '\\\\', '\\$', '$$', '$'];
+
+        foreach ($separators as $separator) {
+            $options = ['separator' => $separator];
+            $this->assertSame('hello'.$separator.'world', $this->slugify->slugify('Hello World', $options), $separator);
+            $this->assertSame('alpha'.$separator.'beta', $this->slugify->slugify('!alpha beta!', $options), $separator);
+            $this->assertSame($separator.'alpha'.$separator.'beta'.$separator, $this->slugify->slugify('!alpha beta!', $options + ['trim' => false]), $separator);
+        }
+    }
+
     /**
      * @covers \Cocur\Slugify\Slugify::slugify()
      */
